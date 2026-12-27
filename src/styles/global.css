@@ -1,0 +1,283 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg-page);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+
+body {
+  background-color: #3a4436;
+  background-image:
+    radial-gradient(120% 80% at 50% 0%, rgba(214, 222, 202, 0.12) 0%, rgba(24, 30, 21, 0.24) 100%),
+    url('/textures/bg-knit.jpg');
+  background-size: auto, 440px 440px;
+  background-repeat: no-repeat, repeat;
+  background-attachment: scroll, scroll;
+  color: var(--text-primary);
+  min-height: 100vh;
+  overflow-x: clip;
+  line-height: 1.5;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+button,
+input,
+select {
+  font-family: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+  background: none;
+  border: none;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.wrap {
+  width: 100%;
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+@media (min-width: 768px) {
+  .wrap {
+    padding: 0 36px;
+  }
+}
+
+.mono {
+  font-family: var(--font-mono);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+}
+
+/* ==========================================================================
+   PLUSH VELVET 3D TACTILE BUTTON SYSTEM
+   Inspired by pillowed crimson faux-fur / velvet cushion buttons:
+   - ::before renders the real macro velvet texture with subtle fuzzy outer edge
+   - ::after renders the recessed darker inner velvet bed
+   - Text sits above both layers so typography stays 100% razor-sharp
+   ========================================================================== */
+
+.btn-velvet,
+.btn-ink,
+.btn-velvet-stone,
+.btn-outline {
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 13px 26px;
+  border-radius: 20px;
+  border: none;
+  background: transparent;
+  font-size: 0.92rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  overflow: visible;
+  transition: transform 0.22s var(--ease-out), color 0.2s ease, opacity 0.2s ease;
+}
+
+/* Primary Crimson Plush Velvet */
+.btn-velvet,
+.btn-ink {
+  color: #faf6f0;
+  text-shadow:
+    0 1px 2px rgba(68, 5, 2, 0.78),
+    0 0 10px rgba(255, 245, 238, 0.22);
+}
+
+.btn-velvet::before,
+.btn-ink::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  border-radius: inherit;
+  background-color: #c82217;
+  background-image: url('/textures/velvet-red.jpg');
+  background-size: 190px 190px;
+  background-position: center;
+  filter: url(#velvet-fuzz);
+  box-shadow:
+    inset 0 3px 5px rgba(255, 198, 184, 0.52),
+    inset 0 -4px 7px rgba(68, 5, 2, 0.65),
+    inset 3px 0 5px rgba(255, 175, 160, 0.22),
+    inset -3px 0 5px rgba(72, 6, 3, 0.34),
+    0 9px 20px -6px rgba(125, 16, 10, 0.52),
+    0 3px 8px rgba(45, 4, 2, 0.22);
+  transition: filter 0.22s ease, box-shadow 0.22s var(--ease-out);
+}
+
+.btn-velvet::after,
+.btn-ink::after {
+  content: '';
+  position: absolute;
+  inset: 4px;
+  z-index: -1;
+  border-radius: calc(inherit - 4px);
+  border-radius: max(12px, calc(100% - 4px));
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse at 50% 42%,
+    rgba(115, 10, 5, 0.14) 0%,
+    rgba(88, 6, 3, 0.34) 100%
+  );
+  box-shadow:
+    inset 0 2px 6px rgba(58, 3, 2, 0.58),
+    inset 0 -1.5px 3px rgba(255, 192, 178, 0.34);
+}
+
+.btn-velvet:hover:not(:disabled),
+.btn-ink:hover:not(:disabled) {
+  transform: translateY(-1.5px);
+}
+
+.btn-velvet:hover:not(:disabled)::before,
+.btn-ink:hover:not(:disabled)::before {
+  filter: url(#velvet-fuzz) brightness(1.07) saturate(1.06);
+  box-shadow:
+    inset 0 3px 6px rgba(255, 206, 192, 0.58),
+    inset 0 -4px 8px rgba(68, 5, 2, 0.65),
+    inset 3px 0 5px rgba(255, 175, 160, 0.25),
+    inset -3px 0 5px rgba(72, 6, 3, 0.34),
+    0 12px 24px -6px rgba(135, 18, 11, 0.56),
+    0 4px 10px rgba(45, 4, 2, 0.24);
+}
+
+.btn-velvet:active:not(:disabled),
+.btn-ink:active:not(:disabled) {
+  transform: translateY(1px) scale(0.975);
+}
+
+.btn-velvet:disabled,
+.btn-ink:disabled {
+  opacity: 0.48;
+  cursor: not-allowed;
+}
+
+/* Secondary Warm Stone Plush Velvet (transitions to Crimson Velvet on hover/active) */
+.btn-velvet-stone,
+.btn-outline {
+  color: #1f1b18;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.6);
+}
+
+.btn-velvet-stone::before,
+.btn-outline::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  border-radius: inherit;
+  background-color: #d8d2c7;
+  background-image: url('/textures/velvet-stone.jpg');
+  background-size: 185px 185px;
+  background-position: center;
+  filter: url(#velvet-fuzz);
+  box-shadow:
+    inset 0 3px 5px rgba(255, 254, 250, 0.78),
+    inset 0 -4px 7px rgba(96, 86, 74, 0.42),
+    inset 3px 0 5px rgba(255, 252, 246, 0.36),
+    inset -3px 0 5px rgba(102, 92, 80, 0.28),
+    0 7px 16px -5px rgba(42, 34, 26, 0.24),
+    0 2px 5px rgba(24, 20, 16, 0.12);
+  transition: filter 0.22s ease, box-shadow 0.22s var(--ease-out), background-image 0.2s ease;
+}
+
+.btn-velvet-stone::after,
+.btn-outline::after {
+  content: '';
+  position: absolute;
+  inset: 4px;
+  z-index: -1;
+  border-radius: max(12px, calc(100% - 4px));
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse at 50% 42%,
+    rgba(110, 98, 84, 0.08) 0%,
+    rgba(90, 80, 68, 0.18) 100%
+  );
+  box-shadow:
+    inset 0 2px 5px rgba(84, 74, 62, 0.34),
+    inset 0 -1.5px 3px rgba(255, 254, 250, 0.65);
+}
+
+.btn-velvet-stone:hover:not(:disabled),
+.btn-outline:hover:not(:disabled),
+.btn-velvet-stone.is-active {
+  color: #faf6f0;
+  text-shadow:
+    0 1px 2px rgba(68, 5, 2, 0.78),
+    0 0 10px rgba(255, 245, 238, 0.22);
+  transform: translateY(-1.5px);
+}
+
+.btn-velvet-stone:hover:not(:disabled)::before,
+.btn-outline:hover:not(:disabled)::before,
+.btn-velvet-stone.is-active::before {
+  background-color: #c82217;
+  background-image: url('/textures/velvet-red.jpg');
+  box-shadow:
+    inset 0 3px 5px rgba(255, 198, 184, 0.52),
+    inset 0 -4px 7px rgba(68, 5, 2, 0.65),
+    inset 3px 0 5px rgba(255, 175, 160, 0.22),
+    inset -3px 0 5px rgba(72, 6, 3, 0.34),
+    0 9px 20px -6px rgba(125, 16, 10, 0.48),
+    0 3px 8px rgba(45, 4, 2, 0.2);
+}
+
+.btn-velvet-stone:hover:not(:disabled)::after,
+.btn-outline:hover:not(:disabled)::after,
+.btn-velvet-stone.is-active::after {
+  background: radial-gradient(
+    ellipse at 50% 42%,
+    rgba(115, 10, 5, 0.14) 0%,
+    rgba(88, 6, 3, 0.34) 100%
+  );
+  box-shadow:
+    inset 0 2px 6px rgba(58, 3, 2, 0.58),
+    inset 0 -1.5px 3px rgba(255, 192, 178, 0.34);
+}
+
+.btn-velvet-stone:active:not(:disabled),
+.btn-outline:active:not(:disabled) {
+  transform: translateY(1px) scale(0.975);
+}
+
+/* Fix inner border-radius cleanly for rectangular/pill cushions */
+.btn-velvet::after,
+.btn-ink::after,
+.btn-velvet-stone::after,
+.btn-outline::after {
+  border-radius: 16px;
+}

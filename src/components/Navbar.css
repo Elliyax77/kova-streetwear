@@ -1,0 +1,298 @@
+.kova-nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 80;
+  background: rgba(226, 218, 202, 0.88);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid rgba(30, 36, 26, 0.12);
+  transition: border-color 0.25s ease, background-color 0.25s ease;
+}
+
+.kova-nav.is-scrolled {
+  background: rgba(226, 218, 202, 0.96);
+  border-bottom-color: var(--border-strong);
+}
+
+.kova-nav-inner {
+  height: var(--nav-h);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: relative;
+}
+
+.kova-nav-left,
+.kova-nav-right {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+@media (min-width: 640px) {
+  .kova-nav-left,
+  .kova-nav-right {
+    gap: 10px;
+  }
+}
+
+.kova-desktop-links {
+  display: none;
+  align-items: center;
+  gap: 24px;
+}
+
+.kova-nav-link {
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  transition: color 0.2s ease;
+  position: relative;
+}
+
+.kova-nav-link:hover {
+  color: var(--text-primary);
+}
+
+.kova-wordmark {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.18rem;
+  letter-spacing: 0.09em;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  color: var(--text-primary);
+}
+
+@media (min-width: 640px) {
+  .kova-wordmark {
+    font-size: 1.45rem;
+    letter-spacing: 0.12em;
+  }
+}
+
+.kova-wordmark-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+  display: inline-block;
+  margin-bottom: 10px;
+}
+
+.kova-icon-btn {
+  position: relative;
+  isolation: isolate;
+  width: 40px;
+  height: 40px;
+  border-radius: 14px;
+  display: grid;
+  place-items: center;
+  color: #1f1b18;
+  transition: transform 0.2s var(--ease-out), color 0.2s ease;
+}
+
+.kova-icon-btn::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  border-radius: inherit;
+  background-color: #d8d2c7;
+  background-image: url('/textures/velvet-stone.jpg');
+  background-size: 160px 160px;
+  filter: url(#velvet-fuzz);
+  box-shadow:
+    inset 0 2.5px 4px rgba(255, 254, 250, 0.78),
+    inset 0 -3px 5px rgba(96, 86, 74, 0.42),
+    0 5px 12px -4px rgba(42, 34, 26, 0.24);
+  transition: filter 0.2s ease, background-image 0.2s ease, box-shadow 0.2s ease;
+}
+
+.kova-icon-btn::after {
+  content: '';
+  position: absolute;
+  inset: 3.5px;
+  z-index: -1;
+  border-radius: 10.5px;
+  pointer-events: none;
+  box-shadow:
+    inset 0 2px 4px rgba(84, 74, 62, 0.32),
+    inset 0 -1px 2px rgba(255, 254, 250, 0.65);
+}
+
+.kova-icon-btn:hover,
+.kova-icon-btn.is-active {
+  color: #faf6f0;
+  transform: translateY(-1px);
+}
+
+.kova-icon-btn:hover::before,
+.kova-icon-btn.is-active::before {
+  background-color: #c82217;
+  background-image: url('/textures/velvet-red.jpg');
+  box-shadow:
+    inset 0 2.5px 4px rgba(255, 198, 184, 0.52),
+    inset 0 -3px 5px rgba(68, 5, 2, 0.62),
+    0 6px 14px -4px rgba(125, 16, 10, 0.45);
+}
+
+.kova-icon-btn:hover::after,
+.kova-icon-btn.is-active::after {
+  box-shadow:
+    inset 0 2px 4px rgba(58, 3, 2, 0.52),
+    inset 0 -1px 2px rgba(255, 192, 178, 0.32);
+}
+
+.kova-bag-btn {
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 9px 15px;
+  border-radius: 16px;
+  border: none;
+  background: transparent;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: #faf6f0;
+  text-shadow: 0 1px 2px rgba(68, 5, 2, 0.78);
+  transition: transform 0.22s var(--ease-out);
+}
+
+.kova-bag-btn::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  border-radius: inherit;
+  background-color: #c82217;
+  background-image: url('/textures/velvet-red.jpg');
+  background-size: 170px 170px;
+  filter: url(#velvet-fuzz);
+  box-shadow:
+    inset 0 2.5px 4px rgba(255, 198, 184, 0.52),
+    inset 0 -3.5px 6px rgba(68, 5, 2, 0.64),
+    0 7px 16px -5px rgba(125, 16, 10, 0.5);
+  transition: filter 0.2s ease, box-shadow 0.2s ease;
+}
+
+.kova-bag-btn::after {
+  content: '';
+  position: absolute;
+  inset: 3.5px;
+  z-index: -1;
+  border-radius: 12.5px;
+  pointer-events: none;
+  background: radial-gradient(ellipse at 50% 42%, rgba(115, 10, 5, 0.14), rgba(88, 6, 3, 0.34));
+  box-shadow:
+    inset 0 2px 5px rgba(58, 3, 2, 0.56),
+    inset 0 -1px 2px rgba(255, 192, 178, 0.34);
+}
+
+@media (min-width: 640px) {
+  .kova-bag-btn {
+    gap: 7px;
+    padding: 9px 17px;
+    font-size: 0.78rem;
+    letter-spacing: 0.05em;
+  }
+}
+
+.kova-bag-btn:hover {
+  transform: translateY(-1.5px);
+}
+
+.kova-bag-btn:hover::before {
+  filter: url(#velvet-fuzz) brightness(1.08);
+}
+
+.kova-bag-btn:active {
+  transform: translateY(1px) scale(0.97);
+}
+
+.kova-search-bar {
+  border-top: 1px solid var(--border);
+  background: var(--bg-surface-solid);
+}
+
+.kova-search-inner {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 54px;
+}
+
+.kova-search-icon {
+  color: var(--text-muted);
+  flex-shrink: 0;
+}
+
+.kova-search-input {
+  flex: 1;
+  border: none;
+  outline: none;
+  background: transparent;
+  font-size: 0.95rem;
+  color: var(--text-primary);
+}
+
+.kova-search-input::placeholder {
+  color: var(--text-muted);
+}
+
+.kova-search-clear {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.kova-mobile-menu {
+  border-top: 1px solid var(--border);
+  background: var(--bg-surface-solid);
+}
+
+.kova-mobile-menu-inner {
+  display: flex;
+  flex-direction: column;
+  padding-top: 12px;
+  padding-bottom: 20px;
+}
+
+.kova-mobile-link {
+  padding: 14px 4px;
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: 700;
+  border-bottom: 1px solid var(--border);
+}
+
+@media (max-width: 480px) {
+  .kova-wordmark {
+    left: 42%;
+    font-size: 1.08rem;
+  }
+  .kova-icon-btn {
+    width: 34px;
+    height: 34px;
+  }
+}
+
+@media (min-width: 900px) {
+  .kova-menu-btn,
+  .kova-mobile-menu {
+    display: none;
+  }
+
+  .kova-desktop-links {
+    display: flex;
+  }
+}

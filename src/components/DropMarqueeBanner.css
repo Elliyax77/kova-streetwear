@@ -1,0 +1,251 @@
+.drop-strip-section {
+  position: relative;
+  overflow: hidden;
+  padding-top: 64px;
+  padding-bottom: 56px;
+}
+
+/* Full-bleed unstoppable crimson velvet ribbon */
+.drop-ribbon {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  background-color: #9e161a;
+  background-image: url('/textures/velvet-red.jpg');
+  background-size: 280px 280px;
+  background-repeat: repeat;
+  border-top: 1px solid rgba(255, 210, 200, 0.25);
+  border-bottom: 1px solid rgba(58, 6, 8, 0.55);
+  box-shadow:
+    inset 0 2px 6px rgba(255, 195, 185, 0.28),
+    inset 0 -3px 8px rgba(58, 5, 6, 0.55),
+    0 10px 24px -10px rgba(14, 18, 12, 0.48);
+  padding: 13px 0;
+}
+
+.drop-ribbon-track {
+  display: flex;
+  width: max-content;
+  animation: kova-marquee-left 28s linear infinite;
+  will-change: transform;
+}
+
+.drop-ribbon-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 28px;
+  padding-right: 28px;
+  color: #f6f0e4;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  text-shadow: 0 1px 4px rgba(58, 5, 6, 0.72);
+}
+
+.drop-ribbon-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 2px;
+  transform: rotate(45deg);
+  background: #f6f0e4;
+  opacity: 0.78;
+  flex-shrink: 0;
+}
+
+/* Main warm sand banner card */
+.wrap.drop-banner-wrap {
+  padding-top: 112px;
+  padding-bottom: 24px;
+}
+
+.drop-banner-card {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 26px;
+  align-items: center;
+  background: rgba(230, 223, 209, 0.95);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1.5px solid rgba(30, 36, 26, 0.16);
+  border-radius: 26px;
+  padding: 26px 22px;
+  overflow: hidden;
+  box-shadow:
+    0 7px 0 -1px #e0a100,
+    0 22px 44px -16px rgba(14, 18, 12, 0.48);
+}
+
+@media (min-width: 960px) {
+  .drop-banner-card {
+    grid-template-columns: minmax(380px, 1.02fr) 1.28fr;
+    gap: 28px;
+    padding: 32px 0 32px 40px;
+  }
+}
+
+.drop-banner-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  z-index: 2;
+}
+
+.drop-banner-kicker {
+  width: fit-content;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: #f6f0e4;
+  background: #1b2019;
+  padding: 5px 11px;
+  border-radius: 999px;
+}
+
+.drop-banner-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 2.5vw, 2.2rem);
+  font-weight: 800;
+  line-height: 1.06;
+  letter-spacing: -0.03em;
+  color: var(--text-primary);
+}
+
+.drop-banner-accent {
+  color: #e0a100;
+  text-shadow: 0 1px 0 rgba(26, 30, 24, 0.35);
+  white-space: nowrap;
+}
+
+.drop-banner-sub {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  line-height: 1.55;
+  max-width: 380px;
+}
+
+.drop-banner-actions {
+  margin-top: 4px;
+}
+
+.btn-velvet.drop-banner-cta {
+  padding: 12px 24px;
+  font-size: 0.88rem;
+  color: #1f1a0c;
+  text-shadow: 0 1px 0 rgba(255, 238, 170, 0.65);
+}
+
+.btn-velvet.drop-banner-cta::before {
+  background-color: #e0a100;
+  background-image: url('/textures/velvet-yellow.jpg');
+  background-size: 185px 185px;
+  box-shadow:
+    inset 0 3px 5px rgba(255, 240, 168, 0.72),
+    inset 0 -4px 7px rgba(122, 74, 0, 0.52),
+    inset 3px 0 5px rgba(255, 224, 128, 0.3),
+    inset -3px 0 5px rgba(128, 80, 0, 0.28),
+    0 9px 20px -6px rgba(140, 88, 0, 0.45),
+    0 3px 8px rgba(72, 42, 0, 0.18);
+}
+
+.btn-velvet.drop-banner-cta::after {
+  background: radial-gradient(
+    ellipse at 50% 42%,
+    rgba(160, 102, 0, 0.1) 0%,
+    rgba(128, 76, 0, 0.26) 100%
+  );
+  box-shadow:
+    inset 0 2px 5px rgba(112, 68, 0, 0.46),
+    inset 0 -1.5px 3px rgba(255, 238, 160, 0.55);
+}
+
+.btn-velvet.drop-banner-cta:hover:not(:disabled)::before {
+  filter: url(#velvet-fuzz) brightness(1.06) saturate(1.05);
+  box-shadow:
+    inset 0 3px 6px rgba(255, 244, 178, 0.78),
+    inset 0 -4px 8px rgba(122, 74, 0, 0.55),
+    0 12px 24px -6px rgba(148, 94, 0, 0.52),
+    0 4px 10px rgba(72, 42, 0, 0.2);
+}
+
+/* Infinite garment mini-carousel (non-stop) */
+.drop-carousel-viewport {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  padding: 10px 0;
+  mask-image: linear-gradient(to right, transparent 0%, black 8%, black 92%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, black 8%, black 92%, transparent 100%);
+}
+
+.drop-carousel-track {
+  display: flex;
+  gap: 16px;
+  width: max-content;
+  animation: kova-marquee-left 30s linear infinite;
+  will-change: transform;
+}
+
+.drop-carousel-tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  width: 146px;
+  padding: 12px 10px 10px;
+  border-radius: 18px;
+  background: rgba(214, 206, 189, 0.88);
+  border: 1px solid rgba(30, 36, 26, 0.12);
+  box-shadow: 0 10px 20px -12px rgba(18, 22, 15, 0.28);
+  flex-shrink: 0;
+  transition: transform 0.25s var(--ease-out), border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.drop-carousel-tile:hover {
+  transform: translateY(-4px) scale(1.03);
+  border-color: rgba(165, 24, 28, 0.45);
+  background: rgba(238, 232, 218, 0.96);
+}
+
+@media (min-width: 960px) {
+  .drop-carousel-tile {
+    width: 164px;
+    padding: 14px 12px 12px;
+  }
+}
+
+.drop-tile-img-wrap {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.drop-tile-img-wrap img {
+  width: 96%;
+  height: 96%;
+  object-fit: contain;
+  filter: drop-shadow(0 10px 14px rgba(18, 22, 15, 0.22));
+}
+
+.drop-tile-price {
+  font-size: 0.7rem;
+  font-weight: 700;
+  background: var(--cash-bg);
+  color: var(--cash-text);
+  padding: 3px 9px;
+  border-radius: 999px;
+  letter-spacing: 0.02em;
+}
+
+@keyframes kova-marquee-left {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}

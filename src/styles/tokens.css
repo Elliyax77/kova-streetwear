@@ -1,0 +1,31 @@
+:root {
+  --bg-page: #3f4a3b;
+  --bg-surface: rgba(230, 223, 209, 0.94);
+  --bg-surface-solid: #e6dfd1;
+  --bg-studio: rgba(218, 210, 194, 0.92);
+  --bg-ink: #1b2019;
+  --bg-ink-soft: #282f25;
+
+  --text-primary: #1a1e18;
+  --text-secondary: #444a3f;
+  --text-muted: #687061;
+  --text-inverse: #f4efe4;
+
+  --accent: #a5181c;
+  --accent-bright: #b12326;
+  --accent-deep: #7f120b;
+  --accent-soft: rgba(165, 24, 28, 0.12);
+  --cash-bg: #d4e3cc;
+  --cash-text: #1f4d28;
+
+  --border: rgba(34, 40, 30, 0.14);
+  --border-strong: rgba(34, 40, 30, 0.28);
+
+  --font-display: 'Syne', sans-serif;
+  --font-body: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --nav-h: 72px;
+  --container-max: 1320px;
+}
