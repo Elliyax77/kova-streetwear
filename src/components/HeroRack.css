@@ -35,10 +35,18 @@
 }
 
 .perchero-title-accent {
-  color: #a5181c;
+  display: inline-block;
+  font-family: 'Playfair Display', Georgia, serif;
+  font-style: italic;
+  font-weight: 800;
+  font-size: 1.18em;
+  line-height: 0.9;
+  letter-spacing: -0.02em;
+  padding: 0 0.08em 0 0.06em;
+  color: #b41a1f;
   text-shadow:
-    0 4px 18px rgba(32, 6, 7, 0.65),
-    0 1px 0 rgba(244, 239, 228, 0.16);
+    0 4px 18px rgba(32, 6, 7, 0.72),
+    0 1px 0 rgba(244, 239, 228, 0.22);
 }
 
 .perchero-hint {
