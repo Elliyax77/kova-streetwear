@@ -105,7 +105,7 @@
   z-index: -2;
   border-radius: inherit;
   background-color: #d8d2c7;
-  background-image: url('/textures/velvet-stone.jpg');
+  background-image: url('/textures/velvet-stone.webp');
   background-size: 160px 160px;
   filter: url(#velvet-fuzz);
   box-shadow:
@@ -136,7 +136,7 @@
 .kova-icon-btn:hover::before,
 .kova-icon-btn.is-active::before {
   background-color: #c82217;
-  background-image: url('/textures/velvet-red.jpg');
+  background-image: url('/textures/velvet-red.webp');
   box-shadow:
     inset 0 2.5px 4px rgba(255, 198, 184, 0.52),
     inset 0 -3px 5px rgba(68, 5, 2, 0.62),
@@ -175,7 +175,7 @@
   z-index: -2;
   border-radius: inherit;
   background-color: #c82217;
-  background-image: url('/textures/velvet-red.jpg');
+  background-image: url('/textures/velvet-red.webp');
   background-size: 170px 170px;
   filter: url(#velvet-fuzz);
   box-shadow:

@@ -9,7 +9,7 @@ export default function LookbookSection({ onExplore }) {
         <div className="lookbook-grid">
           <div className="lookbook-photo-wrap">
             <img
-              src="/lookbook-drop04-duo.jpg"
+              src="/lookbook-drop04-duo.webp"
               alt="KOVA Drop 04 — OUT OF ORBIT Vinotinto y KOVA Bubble Puff Black"
               className="lookbook-photo"
               loading="lazy"

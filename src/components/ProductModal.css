@@ -59,7 +59,7 @@
   z-index: -2;
   border-radius: inherit;
   background-color: #d8d2c7;
-  background-image: url('/textures/velvet-stone.jpg');
+  background-image: url('/textures/velvet-stone.webp');
   background-size: 150px 150px;
   filter: url(#velvet-fuzz);
   box-shadow:
@@ -87,7 +87,7 @@
 
 .pmodal-close:hover::before {
   background-color: #c82217;
-  background-image: url('/textures/velvet-red.jpg');
+  background-image: url('/textures/velvet-red.webp');
   box-shadow:
     inset 0 2.5px 4px rgba(255, 198, 184, 0.52),
     inset 0 -3px 5px rgba(68, 5, 2, 0.62);
@@ -233,7 +233,7 @@
   z-index: -2;
   border-radius: inherit;
   background-color: #d8d2c7;
-  background-image: url('/textures/velvet-stone.jpg');
+  background-image: url('/textures/velvet-stone.webp');
   background-size: 160px 160px;
   filter: url(#velvet-fuzz);
   box-shadow:
@@ -264,7 +264,7 @@
 .pmodal-size-btn:hover:not(:disabled)::before,
 .pmodal-size-btn.is-active::before {
   background-color: #c82217;
-  background-image: url('/textures/velvet-red.jpg');
+  background-image: url('/textures/velvet-red.webp');
   box-shadow:
     inset 0 2.5px 5px rgba(255, 198, 184, 0.52),
     inset 0 -3.5px 6px rgba(68, 5, 2, 0.64),

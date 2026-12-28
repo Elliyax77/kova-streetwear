@@ -11,7 +11,7 @@
   overflow: hidden;
   width: 100%;
   background-color: #9e161a;
-  background-image: url('/textures/velvet-red.jpg');
+  background-image: url('/textures/velvet-red.webp');
   background-size: 280px 280px;
   background-repeat: repeat;
   border-top: 1px solid rgba(255, 210, 200, 0.25);
@@ -139,7 +139,7 @@
 
 .btn-velvet.drop-banner-cta::before {
   background-color: #e0a100;
-  background-image: url('/textures/velvet-yellow.jpg');
+  background-image: url('/textures/velvet-yellow.webp');
   background-size: 185px 185px;
   box-shadow:
     inset 0 3px 5px rgba(255, 240, 168, 0.72),

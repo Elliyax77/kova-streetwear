@@ -36,7 +36,7 @@ export const PRODUCTS = [
     priceCash: 55,
     badge: 'NEW',
     inRack: true,
-    image: '/products/rack-01-asphalt.png',
+    image: '/products/rack-01-asphalt.webp',
     description:
       'French Terry pesado de 480 GSM con lavado ácido color asfalto y parche gráfico serigrafiado en el pecho. Capucha de doble capa sin cordones.',
     sizes: [
@@ -59,7 +59,7 @@ export const PRODUCTS = [
     priceCash: 55,
     badge: 'DROP 04',
     inRack: true,
-    image: '/products/rack-02-bone-id.png',
+    image: '/products/rack-02-bone-id.webp',
     description:
       'Algodón color hueso natural con gráfico fotográfico ID // 004 estampado en alta definición en el pecho. Caída estructurada y puños densos.',
     sizes: [
@@ -82,7 +82,7 @@ export const PRODUCTS = [
     priceCash: 48,
     badge: 'NEW',
     inRack: true,
-    image: '/products/rack-03-slate-crew.png',
+    image: '/products/rack-03-slate-crew.webp',
     description:
       'Sudadera crewneck de cuello alto acanalado con lavado mineral gris, emblema KOVA* en pecho y detalle tipográfico 440 GSM en manga.',
     sizes: [
@@ -105,7 +105,7 @@ export const PRODUCTS = [
     priceCash: 58,
     badge: 'BESTSELLER',
     inRack: true,
-    image: '/products/rack-04-puff-black.png',
+    image: '/products/rack-04-puff-black.webp',
     description:
       'Hoodie negro profundo con logotipo KOVA en tinta puff 3D inflada al calor en tonos pastel. Textura con relieve real al tacto.',
     sizes: [
@@ -128,7 +128,7 @@ export const PRODUCTS = [
     priceCash: 60,
     badge: 'NEW',
     inRack: true,
-    image: '/products/rack-05-orbit-crimson.png',
+    image: '/products/rack-05-orbit-crimson.webp',
     description:
       'Pieza central del Drop 04 en vinotinto intenso. Tipografía frontal OUT OF ORBIT en puff print blanco de alto relieve y estrellas serigrafiadas a lo largo de la manga.',
     sizes: [
@@ -151,7 +151,7 @@ export const PRODUCTS = [
     priceCash: 55,
     badge: 'NEW',
     inRack: true,
-    image: '/products/rack-06-navy-quote.png',
+    image: '/products/rack-06-navy-quote.webp',
     description:
       'Azul marino medianoche con manifiesto tipográfico en amarillo cálido sobre el pecho izquierdo. Silueta amplia y bolsillo canguro reforzado.',
     sizes: [
@@ -174,7 +174,7 @@ export const PRODUCTS = [
     priceCash: 56,
     badge: 'NEW',
     inRack: true,
-    image: '/products/rack-07-arch-grey.png',
+    image: '/products/rack-07-arch-grey.webp',
     description:
       'Gris jaspeado clásico con arco universitario KOVA en doble contorno blanco y negro. Un básico pesado de rotación diaria.',
     sizes: [
@@ -197,7 +197,7 @@ export const PRODUCTS = [
     priceCash: 55,
     badge: 'DROP 04',
     inRack: true,
-    image: '/products/rack-08-black-id.png',
+    image: '/products/rack-08-black-id.webp',
     description:
       'Edición nocturna con gráfico central Night ID en tonos cobalto sobre algodón negro lavado de 480 GSM.',
     sizes: [
@@ -220,7 +220,7 @@ export const PRODUCTS = [
     priceCash: 50,
     badge: 'NEW',
     inRack: true,
-    image: '/products/rack-09-espresso-crew.png',
+    image: '/products/rack-09-espresso-crew.webp',
     description:
       'Crewneck marrón espresso con monograma central en puff print azul cielo y firma ATELIER sobre el puño derecho.',
     sizes: [
@@ -243,7 +243,7 @@ export const PRODUCTS = [
     priceCash: 56,
     badge: 'NEW',
     inRack: true,
-    image: '/products/rack-10-silver-neon.png',
+    image: '/products/rack-10-silver-neon.webp',
     description:
       'Gris plata claro contrastado con tag callejero en fucsia eléctrico sobre el pecho izquierdo. Capucha estructurada de gran volumen.',
     sizes: [
@@ -266,7 +266,7 @@ export const PRODUCTS = [
     priceCash: 60,
     badge: 'LIMITED',
     inRack: true,
-    image: '/products/rack-11-club-black.png',
+    image: '/products/rack-11-club-black.webp',
     description:
       'Estampado frontal metalizado estilo globo Y2K en cromo líquido y naranja quemado sobre felpa negra pesada.',
     sizes: [
@@ -289,7 +289,7 @@ export const PRODUCTS = [
     priceCash: 56,
     badge: 'NEW',
     inRack: true,
-    image: '/products/rack-12-heavy-mocha.png',
+    image: '/products/rack-12-heavy-mocha.webp',
     description:
       'Tono mocha tostado con tipografía frontal HEAVY MOTION en tinta amarilla craquelada de inspiración vintage.',
     sizes: [
@@ -312,7 +312,7 @@ export const PRODUCTS = [
     priceCash: 32,
     badge: 'NEW',
     inRack: false,
-    image: '/products/tee-espresso.png',
+    image: '/products/tee-espresso.webp',
     description:
       'Franela pesada de 290 GSM con cuello acanalado grueso de 3 cm y teñido en prenda color café espresso desgastado.',
     sizes: [
@@ -335,7 +335,7 @@ export const PRODUCTS = [
     priceCash: 54,
     badge: 'LIMITED',
     inRack: false,
-    image: '/products/cargo-black.png',
+    image: '/products/cargo-black.webp',
     description:
       'Pantalón cargo de pierna ancha con pinzas articuladas en rodilla, bolsillos laterales con solapa oculta y ajuste en tobillos.',
     sizes: [

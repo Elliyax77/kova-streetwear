@@ -19,7 +19,7 @@ body {
   background-color: #3a4436;
   background-image:
     radial-gradient(120% 80% at 50% 0%, rgba(214, 222, 202, 0.12) 0%, rgba(24, 30, 21, 0.24) 100%),
-    url('/textures/bg-knit.jpg');
+    url('/textures/bg-knit.webp');
   background-size: auto, 440px 440px;
   background-repeat: no-repeat, repeat;
   background-attachment: scroll, scroll;
@@ -124,7 +124,7 @@ a {
   z-index: -2;
   border-radius: inherit;
   background-color: #c82217;
-  background-image: url('/textures/velvet-red.jpg');
+  background-image: url('/textures/velvet-red.webp');
   background-size: 190px 190px;
   background-position: center;
   filter: url(#velvet-fuzz);
@@ -200,7 +200,7 @@ a {
   z-index: -2;
   border-radius: inherit;
   background-color: #d8d2c7;
-  background-image: url('/textures/velvet-stone.jpg');
+  background-image: url('/textures/velvet-stone.webp');
   background-size: 185px 185px;
   background-position: center;
   filter: url(#velvet-fuzz);
@@ -246,7 +246,7 @@ a {
 .btn-outline:hover:not(:disabled)::before,
 .btn-velvet-stone.is-active::before {
   background-color: #c82217;
-  background-image: url('/textures/velvet-red.jpg');
+  background-image: url('/textures/velvet-red.webp');
   box-shadow:
     inset 0 3px 5px rgba(255, 198, 184, 0.52),
     inset 0 -4px 7px rgba(68, 5, 2, 0.65),

@@ -252,24 +252,35 @@ export default function HeroRack({ rackProducts, onSelectProduct }) {
       sc.updateProjectionMatrix();
     };
 
-    // Load all 12 closed 3D sculpted garment meshes (.bin) + front/back fabric atlases (.jpg)
-    const MESH_VER = 'v8';
+    // Progressive center-out loading: rail + center hoodie appear immediately, neighbors stream in seamlessly
+    const MESH_VER = 'v9';
     const loader = new THREE.TextureLoader();
-    Promise.all(
-      rackProducts.map(async (prod) => {
-        const baseName = prod.image.split('/').pop().replace(/\.png$/i, '');
-        const [clothGeom, tex] = await Promise.all([
-          loadSculptedMesh(`/meshes/${baseName}.bin?${MESH_VER}`),
-          loader.loadAsync(`/meshes/${baseName}.jpg?${MESH_VER}`),
-        ]);
-        return { prod, clothGeom, tex };
-      })
-    )
-      .then((loaded) => {
-        if (disposed) return;
+    const maxAniso = Math.min(8, renderer.capabilities.getMaxAnisotropy());
+    garmentNodes = new Array(count).fill(null);
 
-        const maxAniso = Math.min(8, renderer.capabilities.getMaxAnisotropy());
-        garmentNodes = loaded.map(({ clothGeom, tex }) => {
+    // Paint the 3D rail right away so the stage never sits blank
+    measure();
+    setReady3D(true);
+
+    const startIdx = Math.min(4, Math.max(0, count - 1));
+    const loadOrder = Array.from({ length: count }, (_, idx) => idx).sort(
+      (a, b) => Math.abs(a - startIdx) - Math.abs(b - startIdx)
+    );
+
+    loadOrder.forEach((idx) => {
+      const prod = rackProducts[idx];
+      const baseName = prod.image.split('/').pop().replace(/\.(png|webp)$/i, '');
+      Promise.all([
+        loadSculptedMesh(`/meshes/${baseName}.bin?${MESH_VER}`),
+        loader.loadAsync(`/meshes/${baseName}.webp?${MESH_VER}`),
+      ])
+        .then(([clothGeom, tex]) => {
+          if (disposed) {
+            tex.dispose();
+            clothGeom.dispose();
+            return;
+          }
+
           tex.colorSpace = THREE.SRGBColorSpace;
           tex.anisotropy = maxAniso;
 
@@ -295,19 +306,16 @@ export default function HeroRack({ rackProducts, onSelectProduct }) {
           rootGroup.add(bodyGroup, hookMesh);
           scene.add(rootGroup);
 
-          return {
+          garmentNodes[idx] = {
             root: rootGroup,
             body: bodyGroup,
             hook: hookMesh,
           };
+        })
+        .catch((err) => {
+          console.error(`Error loading 3D garment ${baseName}:`, err);
         });
-
-        measure();
-        setReady3D(true);
-      })
-      .catch((err) => {
-        console.error('Error loading 3D rack textures:', err);
-      });
+    });
 
     const ro = new ResizeObserver(measure);
     ro.observe(stage);
@@ -339,41 +347,40 @@ export default function HeroRack({ rackProducts, onSelectProduct }) {
       const { x: xs, open } = computeRackLayout(count, sp.x, params);
       latestPositionsRef.current = xs.map((val) => params.cx + val);
 
-      if (garmentNodes.length === count) {
-        for (let i = 0; i < count; i++) {
-          const sw = swings[i];
-          const posX = xs[i] + introSlide * (0.85 * params.width + i * params.w * 0.35);
-          const openVal = Math.min(1, open[i] + 0.45 * introSlide);
-          const vel = sw.prevX === null ? 0 : (posX - sw.prevX) / dt;
-          sw.prevX = posX;
+      for (let i = 0; i < count; i++) {
+        const node = garmentNodes[i];
+        if (!node) continue;
+        const sw = swings[i];
+        const posX = xs[i] + introSlide * (0.85 * params.width + i * params.w * 0.35);
+        const openVal = Math.min(1, open[i] + 0.45 * introSlide);
+        const vel = sw.prevX === null ? 0 : (posX - sw.prevX) / dt;
+        sw.prevX = posX;
 
-          // Pendulum swing physics on hanger
-          const targetSwing =
-            clamp(0.0042 * vel, -5.5, 5.5) + 0.24 * Math.sin(now / 1300 + 1.7 * i);
-          const subSteps = Math.ceil(dt / 0.008);
-          const subDt = dt / subSteps;
-          for (let s = 0; s < subSteps; s++) {
-            sw.v += (-46 * (sw.a - targetSwing) - 5.5 * sw.v) * subDt;
-            sw.a = clamp(sw.a + sw.v * subDt, -7.5, 7.5);
-          }
-
-          const idleBreath = 0.08 * Math.sin(now / 1500) * raisedCos(i - sp.x) * (1 - introSlide);
-          const yaw = MAX_YAW * (1 - openVal) + idleBreath;
-          const roll = (sw.a * Math.PI) / 180;
-          const z = 0.62 * params.w * openVal;
-
-          const node = garmentNodes[i];
-          const px = params.cx + posX;
-          const py = params.cy;
-
-          node.root.position.set(px - viewW / 2, viewH / 2 - py, z);
-          node.root.rotation.z = -roll;
-          node.root.scale.setScalar(params.w);
-          node.body.rotation.y = yaw;
-          node.hook.rotation.y = 0.5 + 0.45 * yaw;
+        // Pendulum swing physics on hanger
+        const targetSwing =
+          clamp(0.0042 * vel, -5.5, 5.5) + 0.24 * Math.sin(now / 1300 + 1.7 * i);
+        const subSteps = Math.ceil(dt / 0.008);
+        const subDt = dt / subSteps;
+        for (let s = 0; s < subSteps; s++) {
+          sw.v += (-46 * (sw.a - targetSwing) - 5.5 * sw.v) * subDt;
+          sw.a = clamp(sw.a + sw.v * subDt, -7.5, 7.5);
         }
-        renderer.render(scene, camera);
+
+        const idleBreath = 0.08 * Math.sin(now / 1500) * raisedCos(i - sp.x) * (1 - introSlide);
+        const yaw = MAX_YAW * (1 - openVal) + idleBreath;
+        const roll = (sw.a * Math.PI) / 180;
+        const z = 0.62 * params.w * openVal;
+
+        const px = params.cx + posX;
+        const py = params.cy;
+
+        node.root.position.set(px - viewW / 2, viewH / 2 - py, z);
+        node.root.rotation.z = -roll;
+        node.root.scale.setScalar(params.w);
+        node.body.rotation.y = yaw;
+        node.hook.rotation.y = 0.5 + 0.45 * yaw;
       }
+      renderer.render(scene, camera);
 
       rafId = requestAnimationFrame(tick);
     };
