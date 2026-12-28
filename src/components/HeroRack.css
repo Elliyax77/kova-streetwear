@@ -35,20 +35,10 @@
 }
 
 .perchero-title-accent {
-  display: inline-block;
-  font-family: 'Anton', sans-serif;
-  font-style: normal;
-  font-weight: 400;
-  text-transform: uppercase;
-  font-size: 1.14em;
-  line-height: 0.92;
-  letter-spacing: 0.025em;
-  padding: 0 0.04em;
-  vertical-align: -0.02em;
-  color: #c82126;
+  color: #a5181c;
   text-shadow:
-    3px 3px 0 rgba(20, 24, 18, 0.72),
-    0 8px 22px rgba(24, 4, 6, 0.55);
+    0 4px 18px rgba(32, 6, 7, 0.65),
+    0 1px 0 rgba(244, 239, 228, 0.16);
 }
 
 .perchero-hint {
